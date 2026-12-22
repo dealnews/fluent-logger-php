@@ -2,11 +2,11 @@
 
 **fluent-logger-php** is a PHP library to record events to fluentd from a PHP application.
 
-[![Build Status](https://secure.travis-ci.org/fluent/fluent-logger-php.png)](http://travis-ci.org/fluent/fluent-logger-php)
+[![Testing](https://github.com/fish3046/fluent-logger-php/actions/workflows/ci.yml/badge.svg)](https://github.com/fish3046/fluent-logger-php/actions/workflows/ci.yml)
 
 ## Requirements
 
-- PHP 5.6 or higher
+- PHP 8.2 or higher
 - fluentd v0.9.20 or higher
 
 ## Installation

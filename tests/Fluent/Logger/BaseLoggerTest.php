@@ -69,7 +69,6 @@ class BaseLoggerTest extends \PHPUnit\Framework\TestCase
     {
         $base = $this->getMockForAbstractClass('Fluent\Logger\FluentLogger');
         $prop = new \ReflectionProperty($base, 'error_handler');
-        $prop->setAccessible(true);
         $base->registerErrorHandler(function() {});
         $this->assertNotNull($prop->getValue($base));
         $base->unregisterErrorHandler();

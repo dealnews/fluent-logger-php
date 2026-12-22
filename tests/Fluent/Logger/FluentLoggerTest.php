@@ -26,7 +26,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
         /* localhost is dummy string. we set php://memory as a socket */
         $logger     = FluentLogger::open("localhost");
         $reflection = new \ReflectionProperty("Fluent\Logger\FluentLogger", "socket");
-        $reflection->setAccessible(true);
         $reflection->setValue($logger, $socket);
 
         $this->assertTrue($logger->post(self::TAG, array("foo" => "bar")), "Post method returned boolean");
@@ -98,7 +97,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     private function setSocket($logger, $socket)
     {
         $reflection = new \ReflectionProperty("Fluent\Logger\FluentLogger", "socket");
-        $reflection->setAccessible(true);
         $reflection->setValue($logger, $socket);
     }
 
@@ -149,7 +147,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
         $packer = new \Fluent\Logger\JsonPacker();
 
         $prop = new \ReflectionProperty($logger, "packer");
-        $prop->setAccessible(true);
         $logger->setPacker($packer);
         $this->assertSame($packer, $prop->getValue($logger), "unexpected packer was set");
     }
@@ -164,7 +161,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     public function testClearInstances()
     {
         $prop = new \ReflectionProperty("\Fluent\Logger\FluentLogger", "instances");
-        $prop->setAccessible(true);
 
         $logger = new FluentLogger("localhost");
         $logger::open("localhost", 1191);
@@ -179,7 +175,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     {
         $logger = new FluentLogger("localhost");
         $prop   = new \ReflectionProperty($logger, "options");
-        $prop->setAccessible(true);
 
         $default = $prop->getValue($logger);
 
@@ -205,7 +200,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     {
         $logger = new FluentLogger("localhost");
         $prop   = new \ReflectionProperty($logger, "options");
-        $prop->setAccessible(true);
 
         $additional_options = array("socket_timeout" => 10);
         $logger->setOptions($additional_options);
@@ -216,7 +210,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     {
         $logger = new FluentLogger("localhost", 119223);
         $method = new \ReflectionMethod($logger, "connect");
-        $method->setAccessible(true);
         try {
             $method->invoke($logger);
             $this->fail("mergeOptions doesn't thorw Exception");
@@ -236,7 +229,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
     {
         $logger = new FluentLogger("localhost", 119223);
         $method = new \ReflectionMethod($logger, "reconnect");
-        $method->setAccessible(true);
         try {
             $method->invoke($logger);
             $this->fail("reconnect doesn't throw Exception");
@@ -245,7 +237,6 @@ class FluentLoggerTest extends \PHPUnit\Framework\TestCase
         }
         $fp   = fopen("php://memory", "r");
         $prop = new \ReflectionProperty($logger, "socket");
-        $prop->setAccessible(true);
         $prop->setValue($logger, $fp);
         $method->invoke($logger);
     }

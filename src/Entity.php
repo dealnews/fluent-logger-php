@@ -38,7 +38,7 @@ class Entity
      */
     public function __construct($tag, $data, $time = null)
     {
-        if (is_long($time)) {
+        if (is_int($time)) {
             $this->time = $time;
         } else {
             if (!is_null($time)) {
